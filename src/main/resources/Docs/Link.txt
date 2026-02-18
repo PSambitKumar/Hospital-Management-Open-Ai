@@ -1,0 +1,263 @@
+Home page: http://localhost:8080/
+Health check: http://localhost:8080/health
+Swagger UI: http://localhost:8080/swagger-ui.html
+OpenAPI docs: http://localhost:8080/api-docs
+Patients API: http://localhost:8080/patients
+
+
+
+
+Hospital Management API
+├── Patients
+│   ├── Create Patient (POST)
+│   ├── Get All Patients (GET)
+│   ├── Get Patient by ID (GET)
+│   ├── Update Patient (PUT)
+│   └── Delete Patient (DELETE)
+├── Error Scenarios
+│   ├── Patient Not Found
+│   ├── Duplicate Email
+│   └── Validation Error
+
+
+
+
+
+
+
+
+
+
+
+
+Base URL
+text
+http://localhost:8080
+1. Create a New Patient (POST)
+Endpoint: POST http://localhost:8080/patients
+
+Headers:
+
+text
+Content-Type: application/json
+Body (raw JSON):
+
+json
+{
+    "firstName": "John",
+    "lastName": "Doe",
+    "dateOfBirth": "1985-06-15",
+    "gender": "Male",
+    "phone": "+1-555-123-4567",
+    "email": "john.doe@email.com",
+    "address": "123 Main St, New York, NY 10001",
+    "bloodGroup": "O+"
+}
+Screenshot instructions:
+
+Select POST from dropdown
+
+Enter URL: http://localhost:8080/patients
+
+Go to Headers tab and add Content-Type: application/json
+
+Go to Body tab, select raw and JSON
+
+Paste the JSON above
+
+Click Send
+
+Expected Response (201 Created):
+
+json
+{
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "firstName": "John",
+    "lastName": "Doe",
+    "dateOfBirth": "1985-06-15T00:00:00Z",
+    "gender": "Male",
+    "phone": "+1-555-123-4567",
+    "email": "john.doe@email.com",
+    "address": "123 Main St, New York, NY 10001",
+    "bloodGroup": "O+",
+    "registrationDate": "2026-02-19T01:30:45.123Z"
+}
+2. Create Another Patient
+Request:
+
+json
+{
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "dateOfBirth": "1990-03-22",
+    "gender": "Female",
+    "phone": "+1-555-987-6543",
+    "email": "jane.smith@email.com",
+    "address": "456 Oak Ave, Los Angeles, CA 90001",
+    "bloodGroup": "A+"
+}
+3. Get All Patients (GET)
+Endpoint: GET http://localhost:8080/patients
+
+Query Parameters (optional):
+
+page: Page number (default: 1)
+
+limit: Items per page (default: 10)
+
+search: Search by name, email, or phone
+
+Examples:
+
+text
+GET http://localhost:8080/patients
+GET http://localhost:8080/patients?page=1&limit=5
+GET http://localhost:8080/patients?search=john
+Expected Response:
+
+json
+{
+    "data": [
+        {
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "firstName": "John",
+            "lastName": "Doe",
+            "dateOfBirth": "1985-06-15T00:00:00Z",
+            "gender": "Male",
+            "phone": "+1-555-123-4567",
+            "email": "john.doe@email.com",
+            "address": "123 Main St, New York, NY 10001",
+            "bloodGroup": "O+",
+            "registrationDate": "2026-02-19T01:30:45.123Z"
+        },
+        {
+            "id": "660e8400-e29b-41d4-a716-446655441111",
+            "firstName": "Jane",
+            "lastName": "Smith",
+            "dateOfBirth": "1990-03-22T00:00:00Z",
+            "gender": "Female",
+            "phone": "+1-555-987-6543",
+            "email": "jane.smith@email.com",
+            "address": "456 Oak Ave, Los Angeles, CA 90001",
+            "bloodGroup": "A+",
+            "registrationDate": "2026-02-19T01:31:22.456Z"
+        }
+    ],
+    "total": 2,
+    "page": 1,
+    "limit": 10
+}
+4. Get Patient by ID (GET)
+Endpoint: GET http://localhost:8080/patients/{id}
+
+Replace {id} with the actual ID from the create response.
+
+Example:
+
+text
+GET http://localhost:8080/patients/550e8400-e29b-41d4-a716-446655440000
+Expected Response:
+
+json
+{
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "firstName": "John",
+    "lastName": "Doe",
+    "dateOfBirth": "1985-06-15T00:00:00Z",
+    "gender": "Male",
+    "phone": "+1-555-123-4567",
+    "email": "john.doe@email.com",
+    "address": "123 Main St, New York, NY 10001",
+    "bloodGroup": "O+",
+    "registrationDate": "2026-02-19T01:30:45.123Z"
+}
+5. Update Patient (PUT)
+Endpoint: PUT http://localhost:8080/patients/{id}
+
+Headers:
+
+text
+Content-Type: application/json
+Body (raw JSON) - only include fields to update:
+
+json
+{
+    "firstName": "Johnathan",
+    "lastName": "Doe",
+    "phone": "+1-555-123-4567",
+    "email": "johnathan.doe@email.com",
+    "address": "789 Pine St, New York, NY 10001"
+}
+Example:
+
+text
+PUT http://localhost:8080/patients/550e8400-e29b-41d4-a716-446655440000
+Expected Response (200 OK):
+
+json
+{
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "firstName": "Johnathan",
+    "lastName": "Doe",
+    "dateOfBirth": "1985-06-15T00:00:00Z",
+    "gender": "Male",
+    "phone": "+1-555-123-4567",
+    "email": "johnathan.doe@email.com",
+    "address": "789 Pine St, New York, NY 10001",
+    "bloodGroup": "O+",
+    "registrationDate": "2026-02-19T01:30:45.123Z"
+}
+6. Delete Patient (DELETE)
+Endpoint: DELETE http://localhost:8080/patients/{id}
+
+Example:
+
+text
+DELETE http://localhost:8080/patients/550e8400-e29b-41d4-a716-446655440000
+Expected Response: 204 No Content (empty body)
+
+7. Test Error Scenarios
+7.1 Patient Not Found (404)
+text
+GET http://localhost:8080/patients/non-existent-id
+Expected Response (404):
+
+json
+{
+    "code": 404,
+    "message": "Patient not found with ID: non-existent-id"
+}
+7.2 Duplicate Email (409)
+Try creating a patient with an email that already exists:
+
+json
+{
+    "firstName": "Another",
+    "lastName": "User",
+    "dateOfBirth": "1995-01-01",
+    "gender": "Male",
+    "phone": "+1-555-111-2222",
+    "email": "john.doe@email.com",  // This email already exists
+    "bloodGroup": "B+"
+}
+Expected Response (409 Conflict):
+
+json
+{
+    "code": 409,
+    "message": "Patient with email john.doe@email.com already exists"
+}
+7.3 Validation Error (400)
+Try creating a patient without required fields:
+
+json
+{
+    "firstName": "Test"
+    // Missing lastName, dateOfBirth, gender, phone, email
+}
+Expected Response (400 Bad Request):
+
+json
+{
+    "code": 400,
+    "message": "Validation failed: lastName: must not be null, dateOfBirth: must not be null, gender: must not be null, phone: must not be null, email: must not be null"
